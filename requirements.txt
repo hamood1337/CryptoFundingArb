@@ -1,7 +1,3 @@
-ccxt
-pandas
-numpy
-tqdm
-tabulate
-matplotlib
-seaborn
+ccxt>=4.4
+rich>=13.0
+matplotlib>=3.7

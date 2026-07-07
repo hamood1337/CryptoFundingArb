@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fundingarb"
+version = "1.0.0"
+description = "Cross-exchange perpetual funding-rate arbitrage scanner with net-PnL modeling."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Maharmeh" }]
+keywords = ["crypto", "arbitrage", "funding-rate", "perpetuals", "quant", "ccxt"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "ccxt>=4.4",
+    "rich>=13.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+fundingarb = "fundingarb.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hamood1337/CryptoFundingArb"
+Repository = "https://github.com/hamood1337/CryptoFundingArb"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
